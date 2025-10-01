@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pro Checkout Mock — Card Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#0ea5a4; --glass: rgba(255,255,255,0.03);
+    --success:#16a34a; --danger:#ef4444;
+  }
+  *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+  body{margin:0;min-height:100vh;background:
+    linear-gradient(180deg,#071029 0%, #082033 50%, #071629 100%);display:flex;align-items:center;justify-content:center;padding:28px;color:#e6eef6;}
+  .container{width:100%;max-width:980px;display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:start}
+  .card-mock{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+  .card-visual{background:linear-gradient(135deg,#0f1724,#071A2F);border-radius:12px;padding:20px;color:white;position:relative;overflow:hidden}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .logo{width:48px;height:32px;border-radius:8px;background:linear-gradient(90deg,#fff0,#fff);opacity:0.14;display:grid;place-items:center;font-weight:800}
+  .chip{width:44px;height:30px;border-radius:6px;background:linear-gradient(180deg,#f6e58d,#d39d2b);margin-top:18px;box-shadow:inset 0 -6px 12px rgba(0,0,0,0.2)}
+  .card-number{margin-top:18px;font-size:1.05rem;letter-spacing:2px;font-weight:600}
+  .card-meta{display:flex;justify-content:space-between;align-items:end;margin-top:18px;font-size:0.85rem;color:rgba(255,255,255,0.86)}
+  .small-muted{color:var(--muted);font-size:0.85rem;margin-top:8px}
+  form{background:var(--card);padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.02);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+  .row{display:flex;gap:12px}
+  label{display:block;font-size:0.85rem;color:#cfe8f2;margin-bottom:8px}
+  input,select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:#e6eef6;font-size:0.98rem;outline:none}
+  input::placeholder{color:rgba(230,238,246,0.45)}
+  .input-half{flex:1}
+  .mt{margin-top:14px}
+  .actions{display:flex;align-items:center;gap:12px;margin-top:18px}
+  button{padding:12px 16px;border-radius:10px;border:0;font-weight:700;background:var(--accent);color:#042024;cursor:pointer;box-shadow:0 6px 18px rgba(14,165,164,0.14)}
+  button[disabled]{opacity:0.6;cursor:not-allowed}
+  .ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:10px 12px}
+  .error{color:var(--danger);font-size:0.9rem;margin-top:8px}
+  .success-banner{background:linear-gradient(90deg,#0f1724,#052a1f);padding:12px;border-radius:10px;color:var(--success);font-weight:600;border:1px solid rgba(22,163,74,0.12)}
+  .note{font-size:0.85rem;color:var(--muted);margin-top:12px}
+  @media(max-width:880px){.container{grid-template-columns:1fr;gap:16px}.card-mock{order:2}}
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <div class="card-mock" aria-hidden="false">
+      <div class="card-visual" id="cardVisual" aria-live="polite">
+        <div class="brand">
+          <div class="logo">HQ</div>
+          <div>
+            <div style="font-size:.95rem;font-weight:700">Pro Checkout</div>
+            <div style="font-size:.78rem;color:rgba(255,255,255,0.75)">Secure demo • Mock tokenization</div>
+          </div>
+        </div>
+
+        <div class="chip" aria-hidden="true"></div>
+
+        <div class="card-number" id="visualCardNumber">•••• •••• •••• ••••</div>
+
+        <div class="card-meta">
+          <div>
+            <div style="font-size:0.68rem;color:rgba(255,255,255,0.6)">Card holder</div>
+            <div id="visualName" style="font-weight:600">FULL NAME</div>
+          </div>
+          <div>
+            <div style="font-size:0.68rem;color:rgba(255,255,255,0.6)">Exp</div>
+            <div id="visualExpiry" style="font-weight:600">MM/YY</div>
+          </div>
+        </div>
+
+        <div class="small-muted">Last 4 shown on receipt. This is only a demo card visual — don't leave real card numbers in demo systems.</div>
+      </div>
+    </div>
+
+    <form id="checkoutForm" class="" autocomplete="off" novalidate>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2 style="margin:0">Pay securely</h2>
+        <div style="font-size:.85rem;color:var(--muted)">Amount: <strong>$49.00</strong></div>
+      </div>
+
+      <div class="mt">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@company.com" required>
+      </div>
+
+      <div class="mt">
+        <label for="cardholder">Cardholder name</label>
+        <input id="cardholder" name="cardholder_name" type="text" placeholder="Jane Doe" required>
+      </div>
+
+      <div class="mt">
+        <label for="cardnumber">Card number</label>
+        <input id="cardnumber" inputmode="numeric" name="card_number" maxlength="19" placeholder="1234 5678 9012 3456" required>
+      </div>
+
+      <div class="row mt">
+        <div class="input-half">
+          <label for="expiry">Expiry (MM/YY)</label>
+          <input id="expiry" name="expiry" inputmode="numeric" maxlength="5" placeholder="MM/YY" required>
+        </div>
+        <div style="width:140px">
+          <label for="cvv">CVV</label>
+          <input id="cvv" name="cvv" inputmode="numeric" maxlength="4" placeholder="123" required>
+        </div>
+      </div>
+
+      <div class="row mt">
+        <div class="input-half">
+          <label for="country">Country</label>
+          <select id="country" name="country" required>
+            <option value="">Choose country</option>
+            <option>United States</option>
+            <option>Nigeria</option>
+            <option>United Kingdom</option>
+            <option>Canada</option>
+            <option>Germany</option>
+            <option>France</option>
+          </select>
+        </div>
+        <div style="width:140px">
+          <label for="zip">ZIP / Postal</label>
+          <input id="zip" name="zip_code" inputmode="numeric" maxlength="10" placeholder="10001" required>
+        </div>
+      </div>
+
+      <div class="mt note">Demo only: This page will POST card details as JSON to your Xano endpoint (see below). <strong>Do not</strong> use real customer card numbers here in production. Use Stripe/Tokenization for PCI compliance.</div>
+
+      <div id="formError" class="error" style="display:none"></div>
+
+      <div class="actions">
+        <button id="payBtn" type="submit">Pay $49.00</button>
+        <button id="clearBtn" type="button" class="ghost">Clear</button>
+        <div id="spinner" style="margin-left:8px;display:none">Processing…</div>
+      </div>
+
+      <div id="result" class="mt" aria-live="polite"></div>
+    </form>
+  </div>
+
+<script>
+/* ---------- Utilities ---------- */
+const endpoint = 'https://x8ki-letl-twmt.n7.xano.io/api:WirtpB7e/xano_compliant_user_data';
+
+function onlyDigits(str){ return (str||'').replace(/\D/g,''); }
+
+/* Luhn check (digit-by-digit safe) */
+function luhnCheck(cardNum){
+  const digits = onlyDigits(cardNum).split('').map(d=>parseInt(d,10));
+  if(digits.length < 12) return false; // too short
+  let sum = 0;
+  let alt = false;
+  for(let i = digits.length - 1; i >= 0; i--){
+    let d = digits[i];
+    if(alt){
+      d *= 2;
+      if(d > 9) d -= 9;
+    }
+    sum += d;
+    alt = !alt;
+  }
+  return sum % 10 === 0;
+}
+
+/* Expiry validation MM/YY */
+function validExpiry(value){
+  const m = value.replace(/\s/g,'').split('/');
+  if(m.length !== 2) return false;
+  let mm = parseInt(m[0],10);
+  let yy = parseInt(m[1],10);
+  if(isNaN(mm) || isNaN(yy)) return false;
+  if(mm < 1 || mm > 12) return false;
+  // normalize year to 4-digit
+  const now = new Date();
+  const currentYear = now.getFullYear() % 100;
+  const currentMonth = now.getMonth() + 1;
+  if(yy < currentYear) return false;
+  if(yy === currentYear && mm < currentMonth) return false;
+  if(yy > currentYear + 30) return false; // unrealistic far future
+  return true;
+}
+
+/* CVV validation (3 or 4 digits) */
+function validCVV(cv){ return /^\d{3,4}$/.test(cv); }
+
+/* Format card number groups of 4 for readability */
+function formatCardNumber(value){
+  const d = onlyDigits(value).slice(0,19);
+  return d.replace(/(.{4})/g,'$1 ').trim();
+}
+
+/* Masked card number to show only last 4 */
+function maskCardNumber(value){
+  const d = onlyDigits(value);
+  if(!d) return '•••• •••• •••• ••••';
+  const last4 = d.slice(-4);
+  return '•••• •••• •••• ' + last4.padStart(4, '•');
+}
+
+/* ---------- DOM & Event wiring ---------- */
+const cardInput = document.getElementById('cardnumber');
+const expiryInput = document.getElementById('expiry');
+const cvvInput = document.getElementById('cvv');
+const nameInput = document.getElementById('cardholder');
+const emailInput = document.getElementById('email');
+const zipInput = document.getElementById('zip');
+const countrySelect = document.getElementById('country');
+
+const visualNumber = document.getElementById('visualCardNumber');
+const visualName = document.getElementById('visualName');
+const visualExpiry = document.getElementById('visualExpiry');
+
+const form = document.getElementById('checkoutForm');
+const payBtn = document.getElementById('payBtn');
+const clearBtn = document.getElementById('clearBtn');
+const spinner = document.getElementById('spinner');
+const resultDiv = document.getElementById('result');
+const errorDiv = document.getElementById('formError');
+
+cardInput.addEventListener('input', (e)=>{
+  const pos = cardInput.selectionStart;
+  const formatted = formatCardNumber(cardInput.value);
+  cardInput.value = formatted;
+  visualNumber.textContent = maskCardNumber(formatted);
+});
+
+nameInput.addEventListener('input', (e)=>{
+  visualName.textContent = (nameInput.value || 'FULL NAME').toUpperCase();
+});
+
+expiryInput.addEventListener('input', (e)=>{
+  // auto-insert slash
+  let v = onlyDigits(expiryInput.value).slice(0,4);
+  if(v.length >= 3) v = v.slice(0,2) + '/' + v.slice(2);
+  expiryInput.value = v;
+  visualExpiry.textContent = (expiryInput.value || 'MM/YY');
+});
+
+cvvInput.addEventListener('focus', ()=> {
+  // small visual cue (flip not implemented) - but we can show CVV length expectation
+  // (left intentionally simple)
+});
+
+clearBtn.addEventListener('click', (e)=>{
+  form.reset();
+  visualNumber.textContent = '•••• •••• •••• ••••';
+  visualName.textContent = 'FULL NAME';
+  visualExpiry.textContent = 'MM/YY';
+  resultDiv.innerHTML = '';
+  errorDiv.style.display = 'none';
+});
+
+/* ---------- Form submission ---------- */
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  errorDiv.style.display = 'none';
+  resultDiv.innerHTML = '';
+
+  const email = emailInput.value.trim();
+  const cardholder_name = nameInput.value.trim();
+  const card_number = onlyDigits(cardInput.value);
+  const expiry = expiryInput.value.trim();
+  const cvv = cvvInput.value.trim();
+  const country = countrySelect.value || '';
+  const zip_code = zipInput.value.trim();
+
+  // Basic validations
+  if(!email || !/\S+@\S+\.\S+/.test(email)){
+    return showError('Please enter a valid email.');
+  }
+  if(!cardholder_name || cardholder_name.length < 2){
+    return showError('Enter the cardholder name.');
+  }
+  if(!luhnCheck(card_number)){
+    return showError('Card number looks invalid (failed Luhn check).');
+  }
+  if(!validExpiry(expiry)){
+    return showError('Expiry date is invalid or has passed.');
+  }
+  if(!validCVV(cvv)){
+    return showError('Enter a valid 3- or 4-digit CVV.');
+  }
+  if(!country){
+    return showError('Please select your country.');
+  }
+  if(!zip_code || zip_code.length < 2){
+    return showError('Enter a valid ZIP / postal code.');
+  }
+
+  // Ready to submit - disable UI
+  payBtn.disabled = true;
+  spinner.style.display = 'inline-block';
+  payBtn.textContent = 'Processing…';
+
+  // Build the payload matching your sample response keys
+  const payload = {
+    payment_method: "card",
+    email: email,
+    cardholder_name: cardholder_name,
+    expiry: expiry,
+    card_number: Number(card_number), // your example used numbers; convert carefully in demo
+    cvv: Number(cvv),
+    country: country,
+    zip_code: zip_code
+  };
+
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload),
+      credentials: 'omit' // or 'include' depending on CORS/auth needs
+    });
+
+    const data = await res.json();
+
+    // Show server response (keep it friendly)
+    if(res.ok){
+      resultDiv.innerHTML = `<div class="success-banner">Payment saved (demo). Server response id: <strong>${data?.result1?.id ?? 'n/a'}</strong></div>`;
+      // show small debug output
+      resultDiv.innerHTML += `<div style="margin-top:10px;color:var(--muted);font-size:.9rem">Server said: ${JSON.stringify(data)}</div>`;
+      // This is demo-only: clear CVV & mask card input
+      cvvInput.value = '';
+      cardInput.value = maskCardNumber(cardInput.value);
+    } else {
+      showError('Server returned an error: ' + (data?.message || res.statusText || 'Unknown'));
+    }
+  } catch(err){
+    showError('Network error while contacting the endpoint: ' + err.message);
+  } finally {
+    payBtn.disabled = false;
+    spinner.style.display = 'none';
+    payBtn.textContent = 'Pay $49.00';
+  }
+});
+
+/* ---------- Helpers ---------- */
+function showError(msg){
+  errorDiv.style.display = 'block';
+  errorDiv.textContent = msg;
+  resultDiv.innerHTML = '';
+  payBtn.disabled = false;
+  spinner.style.display = 'none';
+}
+</script>
+</body>
+</html>
